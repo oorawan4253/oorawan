@@ -1,0 +1,20 @@
+# Set default index file
+DirectoryIndex index.php index.html
+
+# Enable URL Rewriting (optional - for clean URLs)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /shopapp/
+    
+    # Redirect admin directory root to admin/index.php
+    RewriteCond %{REQUEST_URI} ^/shopapp/admin/?$
+    RewriteRule ^admin/?$ admin/index.php [L]
+</IfModule>
+
+# Enable CORS headers (if mod_headers is available)
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    Header set Access-Control-Allow-Credentials "true"
+</IfModule>
